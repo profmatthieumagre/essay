@@ -1,0 +1,1005 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>L'Essai BCE/ECRICOME — CPGE Anglais</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:wght@300;400;500;600&family=JetBrains+Mono:wght@400;600&display=swap" rel="stylesheet">
+<style>
+  :root{--bg:#f5f2eb;--bg2:#edeae0;--ink:#1a1814;--ink2:#4a4640;--ink3:#8a8480;--accent:#c8411a;--accent2:#e8631e;--gold:#b8890a;--green:#2a7a4a;--blue:#1a4a8a;--purple:#6a3a8a;--teal:#1a7a6a;--orange:#c87010;--card:#faf8f4;--border:#d8d4ca}
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{font-family:'DM Sans',sans-serif;background:var(--bg);color:var(--ink);min-height:100vh;line-height:1.65}
+  nav{background:var(--ink);padding:0 1.5rem;display:flex;align-items:center;gap:1.5rem;height:52px;position:sticky;top:0;z-index:100;box-shadow:0 2px 12px rgba(0,0,0,.3)}
+  nav .logo{font-family:'DM Serif Display',serif;font-size:1rem;color:var(--accent2);white-space:nowrap}
+  nav .nav-links{display:flex;gap:0;overflow-x:auto;scrollbar-width:none}
+  nav a.nav-link{color:#c8c4bc;text-decoration:none;font-size:.72rem;font-weight:600;letter-spacing:.06em;text-transform:uppercase;padding:0 .75rem;height:52px;display:flex;align-items:center;border-bottom:2px solid transparent;transition:all .2s;white-space:nowrap}
+  nav a.nav-link:hover{color:#fff;border-bottom-color:var(--accent2)}
+  nav a.nav-link.active{color:var(--accent2);border-bottom-color:var(--accent2)}
+  .hero{background:var(--ink);color:#f5f2eb;padding:3.5rem 2rem 2.5rem;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:repeating-linear-gradient(45deg,transparent,transparent 40px,rgba(200,65,26,.04) 40px,rgba(200,65,26,.04) 41px)}
+  .hero h1{font-family:'DM Serif Display',serif;font-size:clamp(1.8rem,4.5vw,3rem);margin-bottom:.4rem;position:relative}
+  .hero h1 em{font-style:italic;color:var(--accent2)}
+  .hero .sub{color:#a8a49c;font-size:.9rem;max-width:600px;margin:.5rem auto 0;position:relative}
+  .hero .tag{display:inline-block;background:var(--accent);color:#fff;font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .65rem;border-radius:2px;margin-bottom:.8rem;position:relative}
+  .hero .sujet{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:6px;padding:.7rem 1.2rem;max-width:600px;margin:1rem auto 0;font-size:.88rem;font-style:italic;color:#c8c4bc;position:relative}
+
+  .progress-bar{background:var(--bg2);padding:.8rem 2rem;display:flex;align-items:center;gap:1rem;border-bottom:1px solid var(--border);font-size:.78rem;color:var(--ink3)}
+  .progress-track{flex:1;height:5px;background:var(--border);border-radius:3px;overflow:hidden}
+  .progress-fill{height:100%;background:var(--accent);border-radius:3px;transition:width .5s ease;width:0%}
+  .progress-label{font-weight:700;color:var(--accent);min-width:3rem;text-align:right}
+
+  .container{max-width:960px;margin:0 auto;padding:2rem 1.5rem 4rem}
+  .module-tabs{display:flex;gap:.4rem;margin-bottom:2rem;flex-wrap:wrap}
+  .module-tab{padding:.45rem 1rem;border:2px solid var(--border);background:var(--card);border-radius:4px;font-size:.78rem;font-weight:700;cursor:pointer;color:var(--ink2);transition:all .2s}
+  .module-tab:hover{border-color:var(--accent);color:var(--accent)}
+  .module-tab.active{background:var(--accent);border-color:var(--accent);color:#fff}
+  .module-panel{display:none}
+  .module-panel.active{display:block;animation:fadeIn .3s ease}
+  @keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:translateY(0)}}
+
+  .section-header{margin-bottom:1.4rem}
+  .section-header .eyebrow{font-size:.68rem;font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);margin-bottom:.25rem}
+  .section-header h2{font-family:'DM Serif Display',serif;font-size:1.7rem;line-height:1.2}
+  .section-header p{color:var(--ink2);margin-top:.4rem;font-size:.9rem}
+
+  .explain-card{background:var(--card);border:1px solid var(--border);border-left:4px solid var(--accent);border-radius:6px;padding:1.3rem 1.5rem;margin-bottom:1.1rem}
+  .explain-card.blue{border-left-color:var(--blue)}
+  .explain-card.green{border-left-color:var(--green)}
+  .explain-card.purple{border-left-color:var(--purple)}
+  .explain-card.orange{border-left-color:var(--orange)}
+  .explain-card.teal{border-left-color:var(--teal)}
+  .explain-card h3{font-family:'DM Serif Display',serif;font-size:1.1rem;margin-bottom:.4rem;display:flex;align-items:center;gap:.4rem}
+  .num{width:24px;height:24px;border-radius:50%;display:inline-flex;align-items:center;justify-content:center;font-size:.72rem;font-weight:700;flex-shrink:0;color:#fff}
+  .num.red{background:var(--accent)}.num.blue{background:var(--blue)}.num.green{background:var(--green)}.num.purple{background:var(--purple)}.num.teal{background:var(--teal)}.num.orange{background:var(--orange)}
+  .explain-card p,.explain-card .ex{color:var(--ink2);font-size:.9rem;margin-top:.35rem;line-height:1.85}
+  .explain-card .ex em{color:var(--ink3);font-style:italic}
+  .explain-card .ex strong{color:var(--accent);font-family:'JetBrains Mono',monospace;font-size:.85rem}
+
+  /* ESSAY STRUCTURE VISUAL */
+  .essay-struct{display:grid;grid-template-rows:auto auto auto;gap:.5rem;margin:1.2rem 0 1.8rem}
+  .es-part{border-radius:6px;padding:.9rem 1.1rem;position:relative}
+  .es-intro{background:#eef4ff;border:2px solid var(--blue)}
+  .es-body1{background:#f0fff8;border:2px solid var(--green)}
+  .es-body2{background:#f8f0ff;border:2px solid var(--purple)}
+  .es-body3{background:#fff8f0;border:2px solid var(--orange)}
+  .es-concl{background:#fff5f0;border:2px solid var(--accent)}
+  .es-label{font-size:.68rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+  .es-intro .es-label{color:var(--blue)}.es-body1 .es-label{color:var(--green)}.es-body2 .es-label{color:var(--purple)}.es-body3 .es-label{color:var(--orange)}.es-concl .es-label{color:var(--accent)}
+  .es-content{font-size:.85rem;color:var(--ink2);line-height:1.6}
+  .es-pct{position:absolute;right:.9rem;top:50%;transform:translateY(-50%);font-size:.72rem;font-weight:700;color:var(--ink3)}
+
+  /* PEEL BLOCK */
+  .peel-block{border:1px solid var(--border);border-radius:8px;overflow:hidden;margin:1.2rem 0 1.8rem}
+  .peel-row{display:grid;grid-template-columns:80px 1fr;border-bottom:1px solid var(--border)}
+  .peel-row:last-child{border-bottom:none}
+  .peel-letter{display:flex;align-items:center;justify-content:center;font-family:'DM Serif Display',serif;font-size:1.8rem;font-weight:700;padding:.8rem}
+  .peel-P .peel-letter{background:#eef4ff;color:var(--blue)}
+  .peel-E1 .peel-letter{background:#f0fff8;color:var(--green)}
+  .peel-E2 .peel-letter{background:#f8f0ff;color:var(--purple)}
+  .peel-L .peel-letter{background:#fff5f0;color:var(--accent)}
+  .peel-content{padding:.8rem 1rem;font-size:.87rem}
+  .peel-content .peel-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;margin-bottom:.3rem}
+  .peel-P .peel-label{color:var(--blue)}.peel-E1 .peel-label{color:var(--green)}.peel-E2 .peel-label{color:var(--purple)}.peel-L .peel-label{color:var(--accent)}
+  .peel-content p{color:var(--ink2);line-height:1.6;font-size:.87rem}
+  .peel-content em{font-style:italic;color:var(--ink3)}
+  .peel-content .peel-fr{font-size:.8rem;color:var(--ink3);margin-top:.3rem;font-style:italic}
+
+  /* CONNECTOR TABLE */
+  .conn-table{width:100%;border-collapse:collapse;margin:1rem 0 1.6rem;font-size:.82rem}
+  .conn-table th{padding:.6rem .9rem;text-align:left;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;color:#fff}
+  .conn-table td{padding:.7rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+  .conn-table tr:last-child td{border-bottom:none}
+  .conn-table td:nth-child(1){font-family:'JetBrains Mono',monospace;font-size:.8rem;font-weight:700;width:35%}
+  .conn-table td:nth-child(2){font-size:.8rem;color:var(--ink2);width:65%;font-style:italic}
+  .cat-contrast th{background:var(--blue)}
+  .cat-contrast td:nth-child(1){color:var(--blue);background:#eef4ff}
+  .cat-cause th{background:var(--green)}
+  .cat-cause td:nth-child(1){color:var(--green);background:#f0fff8}
+  .cat-conseq th{background:var(--accent)}
+  .cat-conseq td:nth-child(1){color:var(--accent);background:#fff5f0}
+  .cat-add th{background:var(--purple)}
+  .cat-add td:nth-child(1){color:var(--purple);background:#f8f0ff}
+  .cat-illus th{background:var(--teal)}
+  .cat-illus td:nth-child(1){color:var(--teal);background:#f0fffc}
+  .cat-conc th{background:var(--orange)}
+  .cat-conc td:nth-child(1){color:var(--orange);background:#fff8f0}
+  .conn-table td:nth-child(2){background:var(--bg2)}
+  .conn-table tr:nth-child(even) td:nth-child(2){background:var(--card)}
+
+  /* VOCAB TABLE */
+  .vocab-table{width:100%;border-collapse:collapse;margin:1rem 0 1.6rem;font-size:.82rem}
+  .vocab-table th{padding:.6rem .9rem;text-align:left;font-size:.7rem;letter-spacing:.06em;text-transform:uppercase;font-weight:700;background:var(--blue);color:#fff}
+  .vocab-table td{padding:.72rem .9rem;border-bottom:1px solid var(--border);vertical-align:top}
+  .vocab-table tr:last-child td{border-bottom:none}
+  .vocab-table td:nth-child(1){font-family:'JetBrains Mono',monospace;font-size:.82rem;font-weight:700;color:var(--blue);background:#eef4ff;width:25%}
+  .vocab-table td:nth-child(2){font-size:.82rem;color:var(--ink2);width:20%}
+  .vocab-table td:nth-child(3){font-size:.82rem;font-style:italic;color:var(--ink3);width:55%;background:var(--bg2)}
+  .vocab-table tr:nth-child(even) td:nth-child(3){background:var(--card)}
+
+  /* FORMULA CARDS */
+  .formula-grid{display:grid;grid-template-columns:1fr 1fr;gap:.8rem;margin:1rem 0 1.6rem}
+  .formula-card{background:var(--card);border:1px solid var(--border);border-radius:6px;padding:.9rem 1rem}
+  .formula-card .fc-label{font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;color:var(--accent);margin-bottom:.4rem}
+  .formula-card .fc-text{font-family:'JetBrains Mono',monospace;font-size:.82rem;color:var(--blue);margin-bottom:.3rem;line-height:1.5}
+  .formula-card .fc-note{font-size:.78rem;color:var(--ink3);font-style:italic}
+  @media(max-width:560px){.formula-grid{grid-template-columns:1fr}}
+
+  .tip-box{background:#fffbf0;border:1px solid #e8d080;border-left:4px solid var(--gold);border-radius:6px;padding:.9rem 1.2rem;margin:.9rem 0 1.4rem;font-size:.87rem;color:#5a4a10;display:flex;gap:.6rem;align-items:flex-start}
+  .warn-box{background:#fff5f0;border:1px solid #f0b090;border-left:4px solid var(--accent);border-radius:6px;padding:.9rem 1.2rem;margin:.9rem 0 1.4rem;font-size:.87rem;color:#5a2010;display:flex;gap:.6rem}
+  .tip-icon{font-size:1rem;flex-shrink:0;margin-top:.1rem}
+  .divider{border:none;border-top:2px solid var(--border);margin:2rem 0}
+
+  .exercise-block{background:var(--card);border:1px solid var(--border);border-radius:8px;overflow:hidden;margin-bottom:1.8rem}
+  .exercise-header{background:var(--bg2);border-bottom:1px solid var(--border);padding:.8rem 1.3rem;display:flex;align-items:center;gap:.7rem}
+  .exercise-header .step-badge{background:var(--ink);color:#f5f2eb;font-size:.65rem;font-weight:700;letter-spacing:.1em;text-transform:uppercase;padding:.2rem .6rem;border-radius:3px}
+  .exercise-header h4{font-size:.88rem;font-weight:700}
+  .exercise-body{padding:1.3rem}
+  .quiz-item{margin-bottom:1.3rem;padding-bottom:1.3rem;border-bottom:1px solid var(--border)}
+  .quiz-item:last-child{margin-bottom:0;padding-bottom:0;border-bottom:none}
+  .quiz-item .q-num{font-size:.7rem;font-weight:700;letter-spacing:.08em;color:var(--accent);text-transform:uppercase;margin-bottom:.25rem}
+  .quiz-item .q-text{font-size:.9rem;color:var(--ink);margin-bottom:.45rem;line-height:1.5}
+  .quiz-item .q-hint{font-size:.76rem;color:var(--ink3);font-style:italic;margin-bottom:.5rem}
+  .mcq-options{display:flex;flex-direction:column;gap:.35rem;margin-bottom:.45rem}
+  .mcq-opt{display:flex;align-items:flex-start;gap:.55rem;padding:.45rem .85rem;border:2px solid var(--border);border-radius:4px;cursor:pointer;transition:all .2s;font-size:.86rem;color:var(--ink2);background:var(--bg);line-height:1.4}
+  .mcq-opt:hover{border-color:var(--accent);color:var(--ink);background:#fff}
+  .mcq-opt.selected{border-color:var(--accent);background:#fff5f2;color:var(--accent)}
+  .mcq-opt.correct{border-color:var(--green);background:#f0fff4;color:var(--green)}
+  .mcq-opt.incorrect{border-color:#c0392b;background:#fff5f5;color:#c0392b}
+
+  /* DRAG & DROP for PEEL reorder */
+  .drag-list{display:flex;flex-direction:column;gap:.4rem;margin:.6rem 0}
+  .drag-item{padding:.6rem .9rem;background:var(--card);border:2px solid var(--border);border-radius:5px;font-size:.84rem;cursor:grab;color:var(--ink2);display:flex;align-items:flex-start;gap:.6rem;line-height:1.4}
+  .drag-item:active{cursor:grabbing}
+  .drag-item .drag-handle{color:var(--ink3);font-size:.9rem;flex-shrink:0;margin-top:.05rem}
+  .drag-item.drag-over{border-color:var(--accent);background:#fff5f2}
+  .drag-item .di-label{font-size:.62rem;font-weight:700;letter-spacing:.08em;text-transform:uppercase;flex-shrink:0;margin-top:.1rem}
+
+  .blank-input{font-family:'JetBrains Mono',monospace;font-size:.85rem;border:2px solid var(--border);background:var(--bg);border-radius:4px;padding:.3rem .55rem;min-width:160px;color:var(--ink);outline:none;transition:border-color .2s}
+  .blank-input:focus{border-color:var(--accent)}
+  .blank-input.correct{border-color:var(--green);background:#f0fff4}
+  .blank-input.incorrect{border-color:#c0392b;background:#fff5f5}
+  .theme-input{width:100%;border:2px solid var(--border);border-radius:4px;padding:.55rem .75rem;font-family:'JetBrains Mono',monospace;font-size:.83rem;color:var(--ink);background:var(--bg);resize:vertical;min-height:50px;outline:none;transition:border-color .2s;line-height:1.5}
+  .theme-input:focus{border-color:var(--accent)}
+  .feedback{margin-top:.4rem;font-size:.8rem;padding:.35rem .75rem;border-radius:4px;display:none}
+  .feedback.show{display:block}
+  .feedback.ok{background:#f0fff4;color:#2a7a4a;border-left:3px solid var(--green)}
+  .feedback.ko{background:#fff5f5;color:#c0392b;border-left:3px solid #c0392b}
+  .feedback .al{font-weight:700}
+  .btn{display:inline-flex;align-items:center;gap:.35rem;padding:.5rem 1.2rem;border-radius:4px;font-size:.82rem;font-weight:700;cursor:pointer;border:none;transition:all .2s}
+  .btn-primary{background:var(--accent);color:#fff}
+  .btn-primary:hover{background:var(--accent2)}
+  .btn-ghost{background:transparent;border:2px solid var(--border);color:var(--ink2)}
+  .btn-ghost:hover{border-color:var(--ink2);color:var(--ink)}
+  .btn-group{display:flex;gap:.5rem;margin-top:.9rem;flex-wrap:wrap}
+  .score-block{text-align:center;padding:1.3rem;border-top:1px solid var(--border);display:none}
+  .score-block.show{display:block}
+  .score-number{font-family:'DM Serif Display',serif;font-size:2.8rem;color:var(--accent);line-height:1}
+  .score-label{font-size:.82rem;color:var(--ink3);margin-top:.25rem}
+  .score-msg{font-size:.9rem;font-weight:700;margin-top:.4rem}
+  .module-nav{display:flex;justify-content:space-between;margin-top:2rem;gap:1rem}
+
+  /* ERROR HUNTING */
+  .error-text{font-size:.88rem;line-height:1.9;background:var(--card);border:1px solid var(--border);border-radius:6px;padding:1rem 1.2rem;margin-bottom:.8rem}
+  .error-text .err{text-decoration:underline wavy var(--accent);cursor:pointer;color:var(--accent)}
+  .error-text .err:hover{background:#fff5f0;border-radius:2px}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="logo">CPGE — Méthodologie</div>
+  <div class="nav-links">
+    <a href="#" class="nav-link active" onclick="showMod('structure',this)">① Structure</a>
+    <a href="#" class="nav-link" onclick="showMod('peel',this)">② PEEL</a>
+    <a href="#" class="nav-link" onclick="showMod('problematique',this)">③ Problématique</a>
+    <a href="#" class="nav-link" onclick="showMod('connecteurs',this)">④ Connecteurs</a>
+    <a href="#" class="nav-link" onclick="showMod('vocabulaire',this)">⑤ Vocabulaire</a>
+  </div>
+</nav>
+
+<div class="hero">
+  <div class="tag">Méthodologie — BCE / ECRICOME</div>
+  <h1>L'<em>Essai</em> en Anglais</h1>
+  <p class="sub">Structure, PEEL, problématisation, transitions, vocabulaire d'argumentation. Tout ce qu'il faut maîtriser pour un essai efficace en concours.</p>
+  <div class="sujet">Sujet fil rouge : "Has artificial intelligence become a threat to employment and human creativity?"</div>
+</div>
+
+<div class="progress-bar">
+  <span>Progression</span>
+  <div class="progress-track"><div class="progress-fill" id="globalProgress"></div></div>
+  <span class="progress-label" id="progressLabel">0%</span>
+</div>
+
+<div class="container">
+<div class="module-tabs">
+  <button class="module-tab active" onclick="showMod('structure',this)">① Structure</button>
+  <button class="module-tab" onclick="showMod('peel',this)">② PEEL</button>
+  <button class="module-tab" onclick="showMod('problematique',this)">③ Problématique</button>
+  <button class="module-tab" onclick="showMod('connecteurs',this)">④ Connecteurs</button>
+  <button class="module-tab" onclick="showMod('vocabulaire',this)">⑤ Vocabulaire</button>
+</div>
+
+<!-- ═══ MODULE 1 — STRUCTURE ══════════════════════════════ -->
+<div id="mod-structure" class="module-panel active">
+  <div class="section-header">
+    <div class="eyebrow">Module 1 — L'architecture de l'essai</div>
+    <h2>Structure générale de l'essai BCE/ECRICOME</h2>
+    <p>L'essai BCE/ECRICOME est un essai argumenté en 3 parties. Il n'est ni un résumé, ni une liste d'idées, ni un récit. C'est une démonstration structurée qui répond à une question.</p>
+  </div>
+
+  <div class="explain-card">
+    <h3><span class="num red">!</span> Ce qu'on évalue vraiment</h3>
+    <p>Les correcteurs évaluent <strong>la capacité à argumenter</strong>, pas à décrire. Un essai qui liste des informations sur l'IA sans les articuler en argument est un essai raté, même s'il contient des faits exacts.</p>
+  </div>
+
+  <div class="essay-struct">
+    <div class="es-part es-intro">
+      <div class="es-label">Introduction</div>
+      <div class="es-content">
+        <strong>Accroche</strong> (hook) → <strong>Contextualisation</strong> → <strong>Problématique</strong> (la question à l'intérieur de la question) → <strong>Annonce du plan</strong>
+      </div>
+      <div class="es-pct">~10%</div>
+    </div>
+    <div class="es-part es-body1">
+      <div class="es-label">Partie I — Thèse</div>
+      <div class="es-content">Premier argument principal + 2-3 sous-arguments développés en PEEL + transition vers partie II</div>
+      <div class="es-pct">~27%</div>
+    </div>
+    <div class="es-part es-body2">
+      <div class="es-label">Partie II — Antithèse</div>
+      <div class="es-content">Argument opposé ou nuance principale + 2-3 sous-arguments en PEEL + transition vers partie III</div>
+      <div class="es-pct">~27%</div>
+    </div>
+    <div class="es-part es-body3">
+      <div class="es-label">Partie III — Synthèse / Dépassement</div>
+      <div class="es-content">Dépassement de l'opposition, prise de position argumentée, perspective plus large</div>
+      <div class="es-pct">~26%</div>
+    </div>
+    <div class="es-part es-concl">
+      <div class="es-label">Conclusion</div>
+      <div class="es-content"><strong>Récapitulatif synthétique</strong> (bilan) → <strong>Réponse à la problématique</strong> → <strong>Ouverture</strong> (élargissement ou question subsidiaire)</div>
+      <div class="es-pct">~10%</div>
+    </div>
+  </div>
+
+  <div class="explain-card blue">
+    <h3><span class="num blue">1</span> Ce que contient chaque partie — les exigences précises</h3>
+    <div class="ex">
+      <strong>Introduction :</strong> jamais de "I" | jamais commencer par "In today's world" | l'accroche doit surprendre ou poser une tension | la problématique doit être une <em>vraie question</em>, pas une reformulation du sujet<br><br>
+      <strong>Développement :</strong> chaque paragraphe suit PEEL | les exemples sont réels et précis (pas vagues) | les transitions entre parties sont obligatoires<br><br>
+      <strong>Conclusion :</strong> jamais introduire de nouvelles idées | doit répondre clairement à la problématique | l'ouverture élargit sans dériver
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <span class="tip-icon">⚠️</span>
+    <div><strong>Les 5 erreurs structurelles qui coûtent le plus de points :</strong><br>
+    ① Plan catalogue (liste d'idées sans démonstration)<br>
+    ② Essai trop descriptif (on décrit l'IA sans argumenter)<br>
+    ③ Pas de problématique — le sujet est reformulé, pas questionné<br>
+    ④ Les trois parties ne s'enchaînent pas — pas de logique dialectique<br>
+    ⑤ La conclusion répète mot à mot l'introduction sans répondre à la question</div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div><strong>Le plan dialectique n'est pas obligatoire — mais il est le plus sûr :</strong><br>
+    Thèse / Antithèse / Synthèse est le plan par défaut. Il peut devenir Avantages / Limites / Perspective, ou Économique / Social / Politique selon le sujet. Ce qui compte : les trois parties doivent <em>progresser</em> vers une réponse, pas simplement se succéder.</div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 1</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Structure — identifier les erreurs et les bons choix</h4></div>
+    <div class="exercise-body">
+      <div id="ex-struct-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('struct')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('struct')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-struct-formation"></div>
+    </div>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Application</span><h4>Classer les extraits dans la bonne partie de l'essai</h4></div>
+    <div class="exercise-body">
+      <div id="ex-struct-appli"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkAppli('struct')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetAppli('struct')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-struct-appli"></div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <span></span>
+    <button class="btn btn-primary" onclick="showMod('peel',document.querySelectorAll('.module-tab')[1])">Suivant : PEEL →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 2 — PEEL ═══════════════════════════════════ -->
+<div id="mod-peel" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 2 — La méthode clé</div>
+    <h2>La méthode PEEL — un paragraphe, une démonstration</h2>
+    <p>PEEL structure chaque paragraphe du développement. Un paragraphe PEEL = une idée développée jusqu'à son terme, reliée à la problématique.</p>
+  </div>
+
+  <div class="explain-card">
+    <h3><span class="num red">!</span> La mécanique PEEL</h3>
+    <div class="ex">
+      <strong>P</strong>oint — L'idée centrale du paragraphe, énoncée clairement (1-2 phrases)<br>
+      <strong>E</strong>vidence — L'exemple, le fait, le chiffre, la référence qui soutient l'idée<br>
+      <strong>E</strong>xplanation — L'analyse de l'exemple : pourquoi cela prouve le Point<br>
+      <strong>L</strong>ink — Le lien avec la problématique et/ou la transition vers le prochain paragraphe
+    </div>
+  </div>
+
+  <h3 style="font-family:'DM Serif Display',serif;font-size:1.1rem;margin:1.2rem 0 .6rem;color:var(--blue)">Exemple complet annoté — sujet IA</h3>
+  <div class="peel-block">
+    <div class="peel-row peel-P">
+      <div class="peel-letter">P</div>
+      <div class="peel-content">
+        <div class="peel-label">Point — l'idée du paragraphe</div>
+        <p>Artificial intelligence poses a genuine threat to employment by automating tasks that were previously considered exclusively human.</p>
+        <div class="peel-fr">→ L'idée est claire, affirmée, directement liée au sujet.</div>
+      </div>
+    </div>
+    <div class="peel-row peel-E1">
+      <div class="peel-letter">E</div>
+      <div class="peel-content">
+        <div class="peel-label">Evidence — l'exemple précis</div>
+        <p>A 2023 Goldman Sachs report estimated that generative AI could displace up to 300 million full-time jobs globally, particularly in sectors such as legal services, administrative support and financial analysis.</p>
+        <div class="peel-fr">→ Exemple précis (source, chiffre, secteurs nommés) — pas vague.</div>
+      </div>
+    </div>
+    <div class="peel-row peel-E2">
+      <div class="peel-letter">E</div>
+      <div class="peel-content">
+        <div class="peel-label">Explanation — l'analyse</div>
+        <p>This suggests that automation no longer targets only manual or repetitive labour, but increasingly cognitive tasks that require reasoning and information processing. The disruption is therefore systemic, affecting white-collar workers who were previously shielded from technological displacement.</p>
+        <div class="peel-fr">→ On explique POURQUOI l'exemple prouve le Point — c'est la partie la plus importante.</div>
+      </div>
+    </div>
+    <div class="peel-row peel-L">
+      <div class="peel-letter">L</div>
+      <div class="peel-content">
+        <div class="peel-label">Link — retour à la problématique + transition</div>
+        <p>It is therefore clear that, at least in economic terms, AI constitutes a real and measurable threat to employment. However, this analysis alone does not capture the full picture: AI also challenges human creativity in ways that are harder to quantify.</p>
+        <div class="peel-fr">→ On répond partiellement à la problématique et on prépare la suite.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <span class="tip-icon">💡</span>
+    <div><strong>Le ratio PEEL dans un vrai essai :</strong><br>
+    P = ~1-2 phrases | E (evidence) = ~2-3 phrases | E (explanation) = ~3-4 phrases | L = ~1-2 phrases<br><br>
+    <strong>L'erreur la plus fréquente :</strong> la deuxième E (Explanation) est absente. L'élève donne un exemple et passe directement au Link. L'analyse est le cœur du paragraphe — c'est là que se fait la démonstration.</div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 2</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Remise en ordre</span><h4>Remettre les phrases du paragraphe PEEL dans le bon ordre</h4></div>
+    <div class="exercise-body">
+      <p style="font-size:.86rem;color:var(--ink2);margin-bottom:.8rem">Sujet : AI and human creativity. Remets les 4 éléments dans l'ordre P → E → E → L en les faisant glisser (ou en notant leur ordre correct ci-dessous).</p>
+      <div class="drag-list" id="peel-drag-list">
+        <div class="drag-item" draggable="true" data-order="3" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)">
+          <span class="drag-handle">☰</span><span class="di-label" style="color:var(--purple)">E2?</span>
+          <span>This implies that human creativity, far from being made redundant, is increasingly valued precisely because it is irreplaceable — a paradox that challenges any simplistic reading of AI as a purely destructive force.</span>
+        </div>
+        <div class="drag-item" draggable="true" data-order="0" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)">
+          <span class="drag-handle">☰</span><span class="di-label" style="color:var(--blue)">P?</span>
+          <span>While AI threatens certain forms of employment, it may paradoxically enhance rather than replace human creativity.</span>
+        </div>
+        <div class="drag-item" draggable="true" data-order="2" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)">
+          <span class="drag-handle">☰</span><span class="di-label" style="color:var(--green)">E1?</span>
+          <span>The rapid growth of AI-assisted design tools — such as Adobe Firefly or Midjourney — has not led to a decline in demand for human designers; on the contrary, companies increasingly seek creative professionals who can direct and curate AI output.</span>
+        </div>
+        <div class="drag-item" draggable="true" data-order="1" ondragstart="dragStart(event)" ondragover="dragOver(event)" ondrop="drop(event)">
+          <span class="drag-handle">☰</span><span class="di-label" style="color:var(--accent)">L?</span>
+          <span>The question of AI's impact on creativity is therefore not simply one of replacement, but of redefinition — a nuance that will be further explored in the following section.</span>
+        </div>
+      </div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkPeelOrder()">Vérifier l'ordre</button>
+        <button class="btn btn-ghost" onclick="shufflePeel()">Mélanger</button>
+      </div>
+      <div class="feedback" id="fb-peel-order"></div>
+    </div>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Identifier la partie PEEL manquante ou défaillante</h4></div>
+    <div class="exercise-body">
+      <div id="ex-peel-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('peel')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('peel')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-peel-formation"></div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('structure',document.querySelectorAll('.module-tab')[0])">← Structure</button>
+    <button class="btn btn-primary" onclick="showMod('problematique',document.querySelectorAll('.module-tab')[2])">Suivant : Problématique →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 3 — PROBLÉMATIQUE ═════════════════════════ -->
+<div id="mod-problematique" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 3 — La clé de voûte</div>
+    <h2>Problématiser — la question à l'intérieur de la question</h2>
+    <p>La problématique n'est pas une reformulation du sujet. C'est la tension, la contradiction, le paradoxe que le sujet soulève — et que l'essai va résoudre.</p>
+  </div>
+
+  <div class="explain-card">
+    <h3><span class="num red">!</span> Reformulation vs Problématique</h3>
+    <div class="ex">
+      <strong>Sujet :</strong> <em>"Has artificial intelligence become a threat to employment and human creativity?"</em><br><br>
+      ❌ <strong>Reformulation (mauvais) :</strong> <em>"We will ask whether AI is a threat to employment and creativity."</em><br>
+      — C'est exactement le sujet réécrit. Aucune valeur ajoutée.<br><br>
+      ✅ <strong>Problématique (bon) :</strong> <em>"To what extent does the rise of AI represent a fundamental disruption of the human labour market and creative sphere, or does it merely accelerate an ongoing transformation that ultimately expands human potential?"</em><br>
+      — On pose la tension : disruption radicale vs transformation bénéfique. L'essai devra trancher.
+    </div>
+  </div>
+
+  <div class="explain-card blue">
+    <h3><span class="num blue">1</span> Comment construire une vraie problématique</h3>
+    <div class="ex">
+      <strong>Étape 1 :</strong> Identifier les <em>tensions</em> dans le sujet — qu'est-ce qui s'oppose ?<br>
+      → AI = menace OU opportunité ? Emploi = destruction OU transformation ? Créativité = remplacée OU libérée ?<br><br>
+      <strong>Étape 2 :</strong> Formuler la tension comme une question ouverte<br>
+      → <em>To what extent… / Can we truly say that… / Is it not rather the case that…</em><br><br>
+      <strong>Étape 3 :</strong> S'assurer que la problématique appelle un plan dialectique<br>
+      → Si on peut répondre oui/non sans nuance, la problématique est trop simple.
+    </div>
+  </div>
+
+  <div class="formula-grid">
+    <div class="formula-card">
+      <div class="fc-label">Formule d'accroche (hook)</div>
+      <div class="fc-text">In [year/context], [striking fact/quote]. This raises a fundamental question about [broader issue].</div>
+      <div class="fc-note">Commencer par un fait précis ou une citation — jamais par "Since the dawn of time…"</div>
+    </div>
+    <div class="formula-card">
+      <div class="fc-label">Formule de problématique</div>
+      <div class="fc-text">To what extent does [X] truly [verb] [Y], or does it rather [alternative]?</div>
+      <div class="fc-note">La formule "to what extent" est la plus sûre pour une problématique dialectique.</div>
+    </div>
+    <div class="formula-card">
+      <div class="fc-label">Annonce du plan</div>
+      <div class="fc-text">This essay will first examine [thesis], before considering [antithesis], and ultimately arguing that [synthesis direction].</div>
+      <div class="fc-note">L'annonce est synthétique — pas une liste mais une trajectoire argumentative.</div>
+    </div>
+    <div class="formula-card">
+      <div class="fc-label">Formule de conclusion</div>
+      <div class="fc-text">In conclusion, while [concession], it appears that [answer to problématique]. The question ultimately at stake is [ouverture].</div>
+      <div class="fc-note">La conclusion répond à la problématique — elle ne l'esquive pas.</div>
+    </div>
+  </div>
+
+  <div class="warn-box">
+    <span class="tip-icon">⚠️</span>
+    <div><strong>Formules à bannir absolument :</strong><br>
+    ❌ <em>"Since the dawn of time, mankind has…"</em> (cliché mortel)<br>
+    ❌ <em>"In today's world, AI is everywhere."</em> (banal)<br>
+    ❌ <em>"I will talk about AI and creativity."</em> (style oral, jamais de "I")<br>
+    ❌ <em>"This is a very interesting topic."</em> (commentaire méta inutile)<br>
+    ❌ <em>"In conclusion, AI is a complex issue."</em> (non-réponse)</div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 3</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Choisir la meilleure problématique</h4></div>
+    <div class="exercise-body">
+      <div id="ex-prob-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('prob')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('prob')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-prob-formation"></div>
+    </div>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Application</span><h4>Repérer les formules à bannir dans une introduction</h4></div>
+    <div class="exercise-body">
+      <p style="font-size:.85rem;color:var(--ink2);margin-bottom:.8rem">Lis cette introduction. <strong>6 formules ou erreurs</strong> sont à identifier. Écris-les ci-dessous.</p>
+      <div class="error-text" id="error-intro">
+        Since the dawn of time, <span class="err" onclick="markError(this)">mankind has faced technological change</span>. In today's world, <span class="err" onclick="markError(this)">AI is everywhere and it is changing everything</span>. <span class="err" onclick="markError(this)">I will talk about</span> the question of artificial intelligence and employment. <span class="err" onclick="markError(this)">This is a very interesting and complex topic</span> that has many different aspects. We will see that AI has <span class="err" onclick="markError(this)">good and bad sides</span>. <span class="err" onclick="markError(this)">In this essay, I will argue</span> that AI is both a threat and an opportunity.
+      </div>
+      <div class="feedback" id="fb-error-intro"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkErrors()">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetErrors()">Recommencer</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('peel',document.querySelectorAll('.module-tab')[1])">← PEEL</button>
+    <button class="btn btn-primary" onclick="showMod('connecteurs',document.querySelectorAll('.module-tab')[3])">Suivant : Connecteurs →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 4 — CONNECTEURS ═══════════════════════════ -->
+<div id="mod-connecteurs" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 4 — Les outils de cohérence</div>
+    <h2>Connecteurs et transitions — par fonction logique</h2>
+    <p>Les connecteurs ne sont pas des décorations — ils signalent au lecteur la <em>logique</em> de l'argumentation. Choisir le mauvais connecteur, c'est déformer le sens.</p>
+  </div>
+
+  <div class="explain-card">
+    <h3><span class="num blue">!</span> La distinction syntaxique — rappel essentiel</h3>
+    <div class="ex">
+      <strong>Subordonnant</strong> (+ proposition) : <em>although, because, whereas, provided that…</em><br>
+      <strong>Adverbe de liaison</strong> (+ virgule, début de phrase) : <em>however, therefore, furthermore…</em><br>
+      <strong>Préposition</strong> (+ GN) : <em>despite, due to, in spite of…</em>
+    </div>
+  </div>
+
+  <table class="conn-table cat-contrast">
+    <tr><th colspan="2">🔵 Concession et contraste — pour l'antithèse</th></tr>
+    <tr><td>Although / Even though / While</td><td>+ proposition. <em>Although AI creates jobs in some sectors, it displaces far more.</em></td></tr>
+    <tr><td>Despite / In spite of</td><td>+ GN / V-ing. <em>Despite rapid technological progress, unemployment has not disappeared.</em></td></tr>
+    <tr><td>However / Nevertheless / Nonetheless</td><td>Adverbe, début de phrase. <em>The evidence is compelling. However, it must be nuanced.</em></td></tr>
+    <tr><td>Admittedly / Granted / It is true that</td><td>Concession avant nuance. <em>Admittedly, AI has created new professions. Yet the net effect remains uncertain.</em></td></tr>
+    <tr><td>Whereas / While</td><td>Opposition simultanée. <em>Whereas the tech sector thrives, manufacturing workers face displacement.</em></td></tr>
+    <tr><td>Yet / And yet</td><td>Coordination forte. <em>AI promises efficiency, and yet its social cost is rarely factored in.</em></td></tr>
+  </table>
+
+  <table class="conn-table cat-cause">
+    <tr><th colspan="2">🟢 Cause — pour l'Evidence et l'Explanation</th></tr>
+    <tr><td>Because / Since / As</td><td>+ proposition. <em>Since AI systems learn from human data, they may perpetuate existing biases.</em></td></tr>
+    <tr><td>Due to / Owing to / Because of</td><td>+ GN. <em>Due to the rapid adoption of generative AI, creative industries are restructuring.</em></td></tr>
+    <tr><td>Given that / Given + GN</td><td><em>Given the scale of automation, a universal basic income has been proposed.</em></td></tr>
+  </table>
+
+  <table class="conn-table cat-conseq">
+    <tr><th colspan="2">🔴 Conséquence — pour l'Explanation et le Link</th></tr>
+    <tr><td>Therefore / Thus / Hence</td><td>Adverbe. <em>AI is fundamentally reshaping the labour market. Therefore, new regulation is urgent.</em></td></tr>
+    <tr><td>As a result / Consequently</td><td>Début de phrase. <em>As a result, millions of low-skilled workers face structural unemployment.</em></td></tr>
+    <tr><td>This means that / This suggests that</td><td>Chaîne causale. <em>This suggests that the threat is not temporary but structural.</em></td></tr>
+    <tr><td>Leading to / Resulting in</td><td>+ GN (participe). <em>AI automation is accelerating, leading to growing social inequality.</em></td></tr>
+  </table>
+
+  <table class="conn-table cat-add">
+    <tr><th colspan="2">🟣 Addition et renforcement — pour empiler les arguments</th></tr>
+    <tr><td>Furthermore / Moreover / Besides</td><td>Début de phrase. <em>Furthermore, AI threatens not only jobs but also professional identities.</em></td></tr>
+    <tr><td>In addition (to) / Additionally</td><td><em>In addition to economic disruption, AI raises profound ethical questions.</em></td></tr>
+    <tr><td>Not only… but also</td><td>+ inversion. <em>Not only does AI displace workers, but it also concentrates wealth among tech elites.</em></td></tr>
+  </table>
+
+  <table class="conn-table cat-illus">
+    <tr><th colspan="2">🔵 Illustration — pour l'Evidence</th></tr>
+    <tr><td>For instance / For example</td><td><em>For instance, OpenAI's GPT-4 can now draft legal contracts previously handled by junior lawyers.</em></td></tr>
+    <tr><td>Such as / Including</td><td>+ GN. <em>Creative industries such as music composition and visual arts are already affected.</em></td></tr>
+    <tr><td>As illustrated by / As evidenced by</td><td><em>As evidenced by the 2023 Hollywood writers' strike, AI's encroachment on creative work is real.</em></td></tr>
+    <tr><td>This can be seen in the case of</td><td><em>This can be seen in the case of Amazon's warehouses, where automation has reduced human staff by 40%.</em></td></tr>
+  </table>
+
+  <table class="conn-table cat-conc">
+    <tr><th colspan="2">🟠 Conclusion et synthèse — pour le Link et la conclusion</th></tr>
+    <tr><td>In conclusion / To conclude</td><td>Conclusion générale. <em>In conclusion, the picture is more nuanced than initial fears suggested.</em></td></tr>
+    <tr><td>Ultimately / In the final analysis</td><td><em>Ultimately, the question is not whether AI will transform labour, but how societies will manage this transition.</em></td></tr>
+    <tr><td>It would therefore appear that</td><td>Prise de position prudente. <em>It would therefore appear that AI is a disruptor rather than a destroyer.</em></td></tr>
+    <tr><td>One is led to conclude that</td><td>Conclusion sans "I". <em>One is led to conclude that human creativity and AI are not mutually exclusive.</em></td></tr>
+  </table>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 4</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Choisir le bon connecteur selon la logique</h4></div>
+    <div class="exercise-body">
+      <div id="ex-conn-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('conn')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('conn')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-conn-formation"></div>
+    </div>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Application</span><h4>Placer le bon connecteur dans l'extrait d'essai</h4></div>
+    <div class="exercise-body">
+      <div id="ex-conn-appli"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkAppli('conn')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetAppli('conn')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-conn-appli"></div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('problematique',document.querySelectorAll('.module-tab')[2])">← Problématique</button>
+    <button class="btn btn-primary" onclick="showMod('vocabulaire',document.querySelectorAll('.module-tab')[4])">Suivant : Vocabulaire →</button>
+  </div>
+</div>
+
+<!-- ═══ MODULE 5 — VOCABULAIRE ════════════════════════════ -->
+<div id="mod-vocabulaire" class="module-panel">
+  <div class="section-header">
+    <div class="eyebrow">Module 5 — Registre soutenu</div>
+    <h2>Vocabulaire de l'argumentation</h2>
+    <p>Les verbes, les formules et les expressions qui distinguent un essai de niveau concours d'un essai ordinaire. Chaque mot a une nuance de sens et un niveau d'engagement rhétorique différent.</p>
+  </div>
+
+  <div class="explain-card blue">
+    <h3><span class="num blue">!</span> L'échelle d'engagement rhétorique</h3>
+    <p>Tous les verbes d'argumentation n'ont pas la même force. Choisir le bon verbe, c'est calibrer sa prise de position.</p>
+    <div class="ex">
+      <strong>Neutre / prudent :</strong> <em>to suggest, to indicate, to imply, to note</em><br>
+      <strong>Affirmatif / engagé :</strong> <em>to argue, to contend, to assert, to claim, to maintain</em><br>
+      <strong>Oppositionnel :</strong> <em>to challenge, to refute, to counter, to dispute, to question</em><br>
+      <strong>Démonstratif :</strong> <em>to demonstrate, to illustrate, to reveal, to show, to highlight</em>
+    </div>
+  </div>
+
+  <table class="vocab-table">
+    <tr><th>Verbe</th><th>Nuance</th><th>Exemple en contexte (sujet IA)</th></tr>
+    <tr><td>to argue</td><td>Affirmer avec un raisonnement</td><td><em>One can argue that AI's disruption of employment is overstated.</em></td></tr>
+    <tr><td>to contend</td><td>Soutenir une thèse avec conviction</td><td><em>Economists contend that AI will create more jobs than it destroys.</em></td></tr>
+    <tr><td>to assert</td><td>Affirmer avec autorité</td><td><em>Tech companies assert that AI augments, rather than replaces, human workers.</em></td></tr>
+    <tr><td>to claim</td><td>Affirmer (parfois avec scepticisme de l'auteur)</td><td><em>Proponents claim that AI is a tool, not a competitor.</em></td></tr>
+    <tr><td>to suggest / to indicate</td><td>Prudent — l'évidence pointe vers…</td><td><em>The data suggests a more complex picture than media narratives imply.</em></td></tr>
+    <tr><td>to imply / to infer</td><td>Sous-entendre / déduire</td><td><em>This implies that the threat is concentrated in specific industries.</em></td></tr>
+    <tr><td>to challenge</td><td>Contester, remettre en question</td><td><em>This evidence challenges the optimistic narrative around AI and creativity.</em></td></tr>
+    <tr><td>to refute / to counter</td><td>Réfuter avec une contre-preuve</td><td><em>Studies refute the claim that all AI-displaced jobs will be replaced.</em></td></tr>
+    <tr><td>to dispute</td><td>Contester sans forcément réfuter</td><td><em>Critics dispute the methodology behind these job creation estimates.</em></td></tr>
+    <tr><td>to demonstrate</td><td>Prouver par démonstration</td><td><em>The Hollywood writers' strike demonstrates the real cost of AI automation.</em></td></tr>
+    <tr><td>to illustrate</td><td>Montrer par l'exemple</td><td><em>The case of Amazon warehouses illustrates the scale of automation.</em></td></tr>
+    <tr><td>to highlight / to underline</td><td>Mettre en évidence</td><td><em>This report highlights the unequal distribution of AI's benefits.</em></td></tr>
+    <tr><td>to acknowledge</td><td>Reconnaître (concession)</td><td><em>One must acknowledge that AI has created entirely new professions.</em></td></tr>
+    <tr><td>to concede</td><td>Céder un point à l'adversaire</td><td><em>While one concedes that AI boosts productivity, its social cost is real.</em></td></tr>
+    <tr><td>to maintain</td><td>Soutenir malgré l'opposition</td><td><em>Despite criticism, researchers maintain that long-term job growth will follow.</em></td></tr>
+  </table>
+
+  <div class="explain-card green">
+    <h3><span class="num green">2</span> Formules de prise de position sans "I"</h3>
+    <div class="ex">
+      <em>It appears that… / It would seem that… / It is clear that…</em><br>
+      <em>The evidence suggests that… / One is led to conclude that…</em><br>
+      <em>It is worth noting that… / It cannot be denied that…</em><br>
+      <em>One could argue that… / It would be tempting to conclude that… (mais…)</em><br>
+      <em>A closer examination reveals that… / What emerges from this analysis is that…</em>
+    </div>
+  </div>
+
+  <div class="explain-card purple">
+    <h3><span class="num purple">3</span> Formules de concession soutenue</h3>
+    <div class="ex">
+      <em>Admittedly, [concession]. However / And yet, [nuance].</em><br>
+      <em>While it is true that [X], it must be noted that [Y].</em><br>
+      <em>It would be naive to deny that [X]. Nevertheless, [Y].</em><br>
+      <em>One could object that [X]. This objection, while valid, does not account for [Y].</em>
+    </div>
+  </div>
+
+  <hr class="divider">
+  <div class="section-header"><div class="eyebrow">Exercices · Module 5</div><h2>Let's practise!</h2></div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Formation</span><h4>Choisir le bon verbe selon la nuance</h4></div>
+    <div class="exercise-body">
+      <div id="ex-vocab-formation"></div>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="checkFormation('vocab')">Vérifier</button>
+        <button class="btn btn-ghost" onclick="resetFormation('vocab')">Recommencer</button>
+      </div>
+      <div class="score-block" id="score-vocab-formation"></div>
+    </div>
+  </div>
+
+  <div class="exercise-block">
+    <div class="exercise-header"><span class="step-badge">Application</span><h4>Réécrire le passage plat avec un vocabulaire d'argumentation soutenu</h4></div>
+    <div class="exercise-body">
+      <p style="font-size:.85rem;color:var(--ink2);margin-bottom:.8rem">Passage plat à améliorer :</p>
+      <div class="error-text" style="margin-bottom:.8rem"><em>"Some people think AI will take away jobs. But other people say it will create new jobs. We can see this with some examples. The data shows that AI is changing things. I think that AI is both good and bad."</em></div>
+      <p style="font-size:.85rem;color:var(--ink2);margin-bottom:.6rem">Réécris ce passage en utilisant : <strong>to contend / to challenge / as evidenced by / it would appear that / admittedly</strong></p>
+      <textarea class="theme-input" id="rewrite-input" rows="5" placeholder="Ta version améliorée…"></textarea>
+      <div class="btn-group">
+        <button class="btn btn-primary" onclick="revealRewrite()">Voir un modèle de correction</button>
+        <button class="btn btn-ghost" onclick="document.getElementById('rewrite-input').value='';document.getElementById('fb-rewrite').className='feedback'">Effacer</button>
+      </div>
+      <div class="feedback" id="fb-rewrite"></div>
+    </div>
+  </div>
+
+  <div class="module-nav">
+    <button class="btn btn-ghost" onclick="showMod('connecteurs',document.querySelectorAll('.module-tab')[3])">← Connecteurs</button>
+    <span></span>
+  </div>
+</div>
+
+</div><!-- /container -->
+
+<script>
+const DATA = {
+  struct: {
+    formation: [
+      {q:"Quelle est la proportion recommandée pour l'introduction ?",opts:["5% du total","10% du total","20% du total","30% du total"],ans:1},
+      {q:"Laquelle est une erreur structurelle grave dans un essai BCE ?",opts:["Avoir trois parties","Commencer par une accroche","Plan catalogue : liste d'idées sans démonstration","Utiliser des connecteurs logiques"],ans:2},
+      {q:"La conclusion peut-elle introduire de nouvelles idées ?",opts:["Oui, pour enrichir","Non, jamais — elle répond à la problématique","Oui, si elles sont liées au sujet","Oui, dans l'ouverture"],ans:1},
+      {q:"Le plan dialectique le plus adapté à l'essai BCE est :",opts:["Chronologique","Géographique","Thèse / Antithèse / Synthèse","Liste de 5 points"],ans:2},
+      {q:"L'annonce de plan doit être :",opts:["Une liste exhaustive de toutes les idées","Une trajectoire argumentative synthétique","Absente — cela alourdit l'introduction","Copiée sur la problématique"],ans:1},
+      {q:"'AI is good and bad' — c'est un exemple de :",opts:["Prise de position nuancée","Problématique efficace","Non-réponse / conclusion vague","Plan annoncé correctement"],ans:2},
+      {q:"Dans l'essai BCE, utiliser 'I' est :",opts:["Recommandé pour affirmer sa position","Acceptable dans la conclusion","À éviter — préférer les formules impersonnelles","Obligatoire pour marquer la prise de position"],ans:2},
+      {q:"La 3e partie doit :",opts:["Répéter les arguments des parties I et II","Introduire un argument totalement différent","Dépasser l'opposition et proposer une synthèse argumentée","Conclure l'essai"],ans:2},
+    ],
+    appli: [
+      {text:"'In conclusion, AI is a very interesting and complex topic that raises many questions.'",hint:"Où va cet extrait ?",opts:["Introduction","Corps — Thèse","Corps — Antithèse","Conclusion"],ans:3,note:"C'est une conclusion — mais une mauvaise (vague, ne répond pas à la problématique)."},
+      {text:"'To what extent does AI represent a fundamental disruption of labour markets, or does it merely accelerate an ongoing transformation?'",hint:"",opts:["Accroche","Problématique","Annonce du plan","Transition entre parties"],ans:1,note:"C'est la problématique — elle pose la tension centrale."},
+      {text:"'While AI has created new professions in data science and machine learning, the net effect on employment remains deeply unequal.'",hint:"",opts:["Introduction — accroche","Corps — argument de thèse","Corps — argument d'antithèse / nuance","Conclusion"],ans:2,note:"C'est un argument d'antithèse — il nuance la thèse positive."},
+      {text:"'In 2023, the Goldman Sachs report estimated that 300 million jobs could be at risk from AI automation.'",hint:"",opts:["Accroche possible","Evidence (E) dans un PEEL","Link — retour à la problématique","Formule de conclusion"],ans:1,note:"C'est une Evidence — un fait précis et sourcé qui soutient un Point."},
+      {text:"'This essay will first examine AI's disruptive potential, before considering its creative opportunities, ultimately arguing that the outcome depends on political choices.'",hint:"",opts:["Problématique","Annonce du plan","Transition entre parties I et II","Conclusion"],ans:1,note:"C'est une annonce du plan — elle donne la trajectoire argumentative."},
+      {text:"'It is therefore clear that AI constitutes a genuine structural shift. Yet the question of who bears its costs remains unanswered.'",hint:"",opts:["Introduction","Link — fin de paragraphe PEEL","Evidence","Accroche"],ans:1,note:"C'est un Link — il conclut le paragraphe et ouvre sur la suite."},
+    ]
+  },
+  peel: {
+    formation: [
+      {q:"Dans PEEL, quelle lettre représente l'analyse de l'exemple ?",opts:["P — Point","E — Evidence","E — Explanation","L — Link"],ans:2},
+      {q:"L'erreur la plus fréquente dans un paragraphe PEEL est :",opts:["Avoir un Point trop court","Donner trop d'exemples dans l'Evidence","Omettre l'Explanation (passer de E à L directement)","Avoir un Link trop long"],ans:2},
+      {q:"Le Link doit :",opts:["Répéter le Point en d'autres termes","Relier le paragraphe à la problématique et préparer la suite","Introduire un nouvel argument","Citer une source supplémentaire"],ans:1},
+      {q:"'A 2023 Goldman Sachs report estimated that generative AI could displace up to 300 million jobs.' — c'est la partie :",opts:["Point","Evidence","Explanation","Link"],ans:1},
+      {q:"'This suggests that automation no longer targets only manual labour, but increasingly cognitive tasks.' — c'est la partie :",opts:["Point","Evidence","Explanation","Link"],ans:2},
+      {q:"Quel est l'ordre correct de PEEL ?",opts:["Evidence → Point → Link → Explanation","Point → Explanation → Evidence → Link","Point → Evidence → Explanation → Link","Link → Point → Evidence → Explanation"],ans:2},
+      {q:"'Artificial intelligence poses a genuine threat to employment by automating tasks previously considered exclusively human.' — c'est la partie :",opts:["Evidence","Link","Explanation","Point"],ans:3},
+      {q:"Dans un essai de 600 mots, combien de paragraphes PEEL au minimum dans le développement ?",opts:["1","2 (un par partie)","3 à 6 (1-2 par partie)","8 ou plus"],ans:2},
+    ]
+  },
+  prob: {
+    formation: [
+      {q:"Sujet : 'Is AI a threat?' — Laquelle est une vraie problématique ?",opts:["We will ask whether AI is a threat.","Is AI good or bad for society?","To what extent does AI disrupt labour markets, or does it rather redefine human potential?","AI is both a threat and an opportunity."],ans:2},
+      {q:"Laquelle est une formule d'accroche efficace ?",opts:["Since the dawn of time, technology has changed everything.","In today's world, AI is everywhere.","In 2023, a Goldman Sachs report estimated that 300 million jobs could be at risk from AI automation.","This is a very interesting and complex topic."],ans:2},
+      {q:"'I will argue that AI is a threat.' — Pourquoi cette formule est-elle problématique ?",opts:["Elle est trop courte","Elle utilise 'I' — à éviter dans un essai formal","Elle n'est pas assez argumentée","Elle est trop générale"],ans:1},
+      {q:"La problématique doit :",opts:["Reformuler le sujet en d'autres termes","Répondre à la question du sujet directement","Poser la tension / le paradoxe que l'essai va résoudre","Annoncer le plan en détail"],ans:2},
+      {q:"'Since the dawn of time…' est à éviter car :",opts:["C'est incorrect grammaticalement","C'est un cliché vide de contenu spécifique","C'est trop formel","Ce n'est pas anglais"],ans:1},
+      {q:"La formule 'To what extent…' est utile car :",opts:["Elle permet d'éviter de répondre","Elle implique une réponse nuancée — ni oui ni non absolu","Elle est toujours correcte grammaticalement","Elle remplace la problématique"],ans:1},
+      {q:"L'ouverture en conclusion doit :",opts:["Introduire de nouvelles idées sur le sujet","Élargir la perspective sans dériver du sujet","Répéter la problématique mot pour mot","Poser une question rhétorique au lecteur"],ans:1},
+      {q:"Laquelle est une bonne formule de prise de position sans 'I' ?",opts:["I think that AI is dangerous.","We believe that…","It would appear that AI poses a structural rather than temporary threat.","In my opinion, AI should be regulated."],ans:2},
+    ]
+  },
+  conn: {
+    formation: [
+      {q:"'___ AI creates jobs in tech, it displaces far more in manufacturing.' — quel connecteur ?",opts:["Because","Although","Therefore","Furthermore"],ans:1},
+      {q:"'The data is compelling. ___, it must be nuanced.' — quel connecteur ?",opts:["Although","Because","However","Therefore"],ans:2},
+      {q:"'___ rapid automation, unemployment has not disappeared.' — quel connecteur ?",opts:["Although","Despite","Because","Whereas"],ans:1},
+      {q:"'___ AI displaces workers, it also concentrates wealth.' — quel connecteur de renforcement ?",opts:["Although","Not only does… but also","Despite","However"],ans:1},
+      {q:"'The case of Amazon ___ the scale of automation.' — quel verbe d'illustration ?",opts:["argues","illustrates","contends","refutes"],ans:1},
+      {q:"'It would ___ appear that AI is a disruptor rather than a destroyer.' — quel adverbe ?",opts:["therefore","thus","however","admittedly"],ans:0},
+      {q:"'___ the optimistic narrative, studies show net job losses.' — quel connecteur ?",opts:["Although","Despite","Because","Therefore"],ans:1},
+      {q:"'AI threatens employment. ___, it raises ethical questions about creativity.' — quel connecteur ?",opts:["However","Furthermore","Because","Although"],ans:1},
+    ],
+    appli: [
+      {fr:"___ AI has created new professions in data science, the net effect on employment remains unequal. [concession]",hint:"Bien que / Même si → Although",ans:"Although",accept:["although","even though","while","whilst"]},
+      {fr:"___ the rapid adoption of generative AI, creative industries are fundamentally restructuring. [cause + GN]",hint:"Due to / Owing to / Because of + GN",ans:"Due to / Because of",accept:["due to","because of","owing to"]},
+      {fr:"AI threatens employment. ___, it also challenges human identity and creativity. [addition]",hint:"Adverbe d'addition : Furthermore / Moreover",ans:"Furthermore,",accept:["furthermore","moreover","in addition"]},
+      {fr:"The evidence ___ that the disruption is structural, not temporary. [démonstration prudente]",hint:"suggests / indicates / reveals",ans:"suggests",accept:["suggests","indicates","reveals","shows"]},
+      {fr:"___, AI has created entirely new professions. ___, the net social cost remains deeply negative. [concession + opposition]",hint:"Admittedly… However / And yet…",ans:"Admittedly… However,",accept:["admittedly","granted"]},
+      {fr:"This ___ that human creativity may be redefined rather than replaced. [déduction]",hint:"suggests / implies / means",ans:"implies",accept:["implies","suggests","means","indicates"]},
+    ]
+  },
+  vocab: {
+    formation: [
+      {q:"On veut exprimer qu'une source réfute une affirmation avec une contre-preuve. Quel verbe ?",opts:["to suggest","to illustrate","to refute","to acknowledge"],ans:2},
+      {q:"'Economists ___ that AI will create more jobs than it destroys.' — verbe d'opinion affirmée ?",opts:["suggest","illustrate","contend","concede"],ans:2},
+      {q:"On veut reconnaître un point adverse avant de le nuancer. Quel verbe ?",opts:["to challenge","to acknowledge / to concede","to assert","to demonstrate"],ans:1},
+      {q:"'The Hollywood writers' strike ___ the real cost of AI automation.' — verbe de démonstration par l'exemple ?",opts:["contends","demonstrates","implies","maintains"],ans:1},
+      {q:"Formule correcte sans 'I' pour une prise de position ?",opts:["I think that AI is a threat.","We believe AI is dangerous.","It would appear that AI poses a structural threat.","In my opinion, AI should be controlled."],ans:2},
+      {q:"'While one ___ that AI boosts productivity, its social cost is real.' — verbe de concession ?",opts:["argues","refutes","concedes","demonstrates"],ans:2},
+      {q:"'___, AI has created new jobs. And yet, millions face structural unemployment.' — formule de concession ?",opts:["Therefore","However","Admittedly","Furthermore"],ans:2},
+      {q:"Quel verbe est le plus prudent / neutre dans l'échelle d'engagement rhétorique ?",opts:["to assert","to contend","to suggest","to maintain"],ans:2},
+    ]
+  }
+};
+
+let errorCount = 0;
+let errorsFound = 0;
+const totalErrors = 6;
+
+function showMod(mod,triggerEl){
+  document.querySelectorAll('.module-panel').forEach(p=>p.classList.remove('active'));
+  document.querySelectorAll('.module-tab').forEach(t=>t.classList.remove('active'));
+  document.querySelectorAll('.nav-link').forEach(l=>l.classList.remove('active'));
+  document.getElementById('mod-'+mod).classList.add('active');
+  if(triggerEl){
+    if(triggerEl.classList.contains('module-tab')) triggerEl.classList.add('active');
+    else{const idx=['structure','peel','problematique','connecteurs','vocabulaire'].indexOf(mod);document.querySelectorAll('.module-tab')[idx].classList.add('active');triggerEl.classList.add('active')}
+  }
+  return false;
+}
+
+function renderFormation(mod){
+  const c=document.getElementById('ex-'+mod+'-formation');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  const key={'struct':'struct','peel':'peel','prob':'prob','conn':'conn','vocab':'vocab'}[mod]||mod;
+  c.innerHTML=DATA[key].formation.map((item,i)=>`
+    <div class="quiz-item"><div class="q-num">Question ${i+1}</div><div class="q-text">${item.q}</div>
+    <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+    <div class="feedback" id="fb-${mod}-formation-${i}"></div></div>`).join('');
+}
+
+function renderAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');
+  if(!c||c.dataset.rendered) return; c.dataset.rendered='1';
+  const items=DATA[mod].appli;
+  if(!items) return;
+  if(mod==='struct'){
+    c.innerHTML=items.map((item,i)=>`
+      <div class="quiz-item"><div class="q-num">Extrait ${i+1}</div>
+      <div class="q-text" style="font-style:italic;background:var(--bg2);padding:.5rem .8rem;border-radius:4px;margin-bottom:.5rem">"${item.text}"</div>
+      ${item.hint?`<div class="q-hint">💭 ${item.hint}</div>`:''}
+      <div class="mcq-options">${item.opts.map((o,j)=>`<label class="mcq-opt" data-q="${i}" data-opt="${j}" onclick="selectMcq(this)"><span>${o}</span></label>`).join('')}</div>
+      <div class="feedback" id="fb-struct-appli-${i}"></div></div>`).join('');
+  } else if(mod==='conn'){
+    c.innerHTML=items.map((item,i)=>`
+      <div class="quiz-item"><div class="q-num">Phrase ${i+1}</div>
+      <div class="q-text">${item.fr}</div>
+      <div class="q-hint">💭 ${item.hint}</div>
+      <input class="blank-input" id="appli-conn-${i}" placeholder="connecteur…" autocomplete="off" spellcheck="false">
+      <div class="feedback" id="fb-conn-appli-${i}"></div></div>`).join('');
+  }
+}
+
+function checkFormation(mod){
+  const key={'struct':'struct','peel':'peel','prob':'prob','conn':'conn','vocab':'vocab'}[mod]||mod;
+  const items=DATA[key].formation; let correct=0;
+  items.forEach((item,i)=>{
+    const opts=document.querySelectorAll(`[data-q="${i}"]`);
+    const fb=document.getElementById('fb-'+mod+'-formation-'+i);
+    let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+    opts.forEach(o=>o.classList.remove('correct','incorrect'));
+    if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne une réponse.';return}
+    if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+    else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse correcte : <span class="al">${item.opts[item.ans]}</span>`}
+  });
+  showScore('score-'+mod+'-formation',correct,items.length); updateProgress();
+}
+
+function checkAppli(mod){
+  if(mod==='struct'){
+    const items=DATA.struct.appli; let correct=0;
+    items.forEach((item,i)=>{
+      const opts=document.querySelectorAll(`[data-q="${i}"]`);
+      const fb=document.getElementById('fb-struct-appli-'+i);
+      let chosen=null; opts.forEach(o=>{if(o.classList.contains('selected')) chosen=parseInt(o.dataset.opt)});
+      opts.forEach(o=>o.classList.remove('correct','incorrect'));
+      if(chosen===null){fb.className='feedback show ko';fb.innerHTML='Sélectionne.';return}
+      if(chosen===item.ans){opts[chosen].classList.add('correct');fb.className='feedback show ok';fb.innerHTML=`✓ Correct ! ${item.note||''}`;correct++}
+      else{opts[chosen].classList.add('incorrect');opts[item.ans].classList.add('correct');fb.className='feedback show ko';fb.innerHTML=`✗ Réponse : <span class="al">${item.opts[item.ans]}</span>. ${item.note||''}`}
+    });
+    showScore('score-struct-appli',correct,items.length); updateProgress();
+  } else if(mod==='conn'){
+    const items=DATA.conn.appli; let correct=0;
+    items.forEach((item,i)=>{
+      const input=document.getElementById('appli-conn-'+i);
+      const fb=document.getElementById('fb-conn-appli-'+i);
+      const val=input.value.trim().toLowerCase();
+      const ok=item.accept.some(a=>val.includes(a.toLowerCase()));
+      if(ok){input.className='blank-input correct';fb.className='feedback show ok';fb.innerHTML='✓ Correct !';correct++}
+      else{input.className='blank-input incorrect';fb.className='feedback show ko';fb.innerHTML=`✗ Réponse attendue : <span class="al">${item.ans}</span>`}
+    });
+    showScore('score-conn-appli',correct,items.length); updateProgress();
+  }
+}
+
+function resetFormation(mod){
+  const key={'struct':'struct','peel':'peel','prob':'prob','conn':'conn','vocab':'vocab'}[mod]||mod;
+  const c=document.getElementById('ex-'+mod+'-formation');c.dataset.rendered='';renderFormation(mod);
+  const s=document.getElementById('score-'+mod+'-formation');if(s)s.className='score-block';
+}
+function resetAppli(mod){
+  const c=document.getElementById('ex-'+mod+'-appli');c.dataset.rendered='';renderAppli(mod);
+  const s=document.getElementById('score-'+mod+'-appli');if(s)s.className='score-block';
+}
+
+function selectMcq(el){document.querySelectorAll(`[data-q="${el.dataset.q}"]`).forEach(o=>o.classList.remove('selected'));el.classList.add('selected')}
+
+function showScore(id,correct,total){
+  const el=document.getElementById(id);if(!el)return;
+  const pct=Math.round(correct/total*100);
+  const msg=pct>=80?'🎉 Excellent !':pct>=60?'👍 Pas mal !':'💪 Relis le cours.';
+  el.className='score-block show';
+  el.innerHTML=`<div class="score-number">${correct}/${total}</div><div class="score-label">${pct}%</div><div class="score-msg">${msg}</div>`;
+}
+
+function updateProgress(){
+  const ok=document.querySelectorAll('.feedback.ok').length;
+  const total=8+8+8+6+8+6+8+8;
+  const pct=Math.min(100,Math.round(ok/total*100));
+  document.getElementById('globalProgress').style.width=pct+'%';
+  document.getElementById('progressLabel').textContent=pct+'%';
+}
+
+// DRAG & DROP PEEL
+let dragSrc=null;
+function dragStart(e){dragSrc=e.currentTarget;e.dataTransfer.effectAllowed='move';}
+function dragOver(e){e.preventDefault();e.currentTarget.classList.add('drag-over');return false;}
+function drop(e){
+  e.stopPropagation();
+  if(dragSrc!==e.currentTarget){
+    const list=document.getElementById('peel-drag-list');
+    const items=[...list.children];
+    const srcIdx=items.indexOf(dragSrc);
+    const tgtIdx=items.indexOf(e.currentTarget);
+    if(srcIdx<tgtIdx) list.insertBefore(dragSrc,e.currentTarget.nextSibling);
+    else list.insertBefore(dragSrc,e.currentTarget);
+  }
+  document.querySelectorAll('.drag-item').forEach(i=>i.classList.remove('drag-over'));
+  return false;
+}
+function checkPeelOrder(){
+  const items=[...document.getElementById('peel-drag-list').children];
+  const orders=items.map(i=>parseInt(i.dataset.order));
+  const correct=orders.join('')==='0123';
+  const fb=document.getElementById('fb-peel-order');
+  if(correct){
+    fb.className='feedback show ok';
+    fb.innerHTML='✓ Ordre correct ! P → E → E → L. Chaque phrase est bien à sa place.';
+    updateProgress();
+  } else {
+    fb.className='feedback show ko';
+    fb.innerHTML='✗ L\'ordre n\'est pas correct. Le bon ordre : ① Point (thèse) ② Evidence (exemple Goldman Sachs) ③ Explanation (analyse) ④ Link (transition).';
+  }
+}
+function shufflePeel(){
+  const list=document.getElementById('peel-drag-list');
+  const items=[...list.children];
+  for(let i=items.length-1;i>0;i--){const j=Math.floor(Math.random()*(i+1));list.insertBefore(items[j],items[i]);}
+  document.getElementById('fb-peel-order').className='feedback';
+}
+
+// ERROR HUNT
+let markedErrors=0;
+function markError(el){
+  if(el.classList.contains('marked')){el.classList.remove('marked');el.style.background='';markedErrors--;}
+  else{el.classList.add('marked');el.style.background='#fff5f0';markedErrors++;}
+}
+function checkErrors(){
+  const all=document.querySelectorAll('.err');
+  let found=0;
+  all.forEach(e=>{if(e.classList.contains('marked')){found++;}});
+  const fb=document.getElementById('fb-error-intro');
+  if(found>=5){
+    fb.className='feedback show ok';
+    fb.innerHTML=`✓ Bien repéré ! ${found} erreurs identifiées sur 6. Les 6 erreurs : ① "Since the dawn of time" (cliché) ② "AI is everywhere and changing everything" (trop vague) ③ "I will talk about" (ne pas utiliser I) ④ "This is a very interesting and complex topic" (commentaire méta inutile) ⑤ "good and bad sides" (trop oral, trop vague) ⑥ "In this essay, I will argue" (ne pas utiliser I)`;
+    updateProgress();
+  } else {
+    fb.className='feedback show ko';
+    fb.innerHTML=`${found} erreur(s) repérée(s) — il y en a ${totalErrors}. Continue à chercher !`;
+  }
+}
+function resetErrors(){
+  document.querySelectorAll('.err').forEach(e=>{e.classList.remove('marked');e.style.background='';});
+  document.getElementById('fb-error-intro').className='feedback';
+  markedErrors=0;
+}
+
+function revealRewrite(){
+  const fb=document.getElementById('fb-rewrite');
+  fb.className='feedback show ok';
+  fb.innerHTML=`<span class="al">Modèle de correction :</span><br><em>"While proponents contend that AI will ultimately create more jobs than it destroys, this optimistic view is challenged by a growing body of evidence. As evidenced by the 2023 Goldman Sachs report, up to 300 million jobs could be displaced globally, with white-collar professions particularly at risk. Admittedly, new roles in AI development and oversight have emerged. It would therefore appear that the distribution of AI's benefits is deeply unequal, raising urgent questions about the governance of technological disruption."</em>`;
+  updateProgress();
+}
+
+window.onload=function(){
+  ['struct','peel','prob','conn','vocab'].forEach(m=>renderFormation(m));
+  renderAppli('struct'); renderAppli('conn');
+};
+</script>
+</body>
+</html>
